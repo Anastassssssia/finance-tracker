@@ -1,0 +1,187 @@
+@use "./colors.scss" as *;
+
+// info 
+.info-card {
+  padding: clamp(16px, 2vw, 24px);
+  display: flex;
+  gap: clamp(12px, 2vw, 24px);
+  background-color: $color-white;
+  border: 1px solid $color-gray-100;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba($color-gray-100, 0.4);
+
+  .icon-box {
+    flex-shrink: 0;
+    width: clamp(40px, 5vw, 56px);
+    height: clamp(40px, 5vw, 56px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18px, 3vw, 26px);
+    color: $color-white;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  
+    &.purple {
+      background-color: $color-purple;
+    }
+
+    &.red {
+      background-color: $color-red;
+    }
+
+    &.orange {
+      background-color: $color-orange;
+    }
+  }
+
+  .info {
+    h6 {
+      margin-bottom: 4px;
+      font-size: clamp(12px, 1.2vw, 14px);
+      color: $color-gray-500;
+    }
+
+    span {
+      font-size: clamp(16px, 2vw, 20px);
+    }
+  }
+}
+
+// card 
+.card { 
+  padding: clamp(16px, 2vw, 24px);
+  background-color: $color-white;
+  border: 1px solid $color-gray-100;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  h5 {
+    font-size: clamp(16px, 1.8vw, 18px);
+    font-weight: 600;
+    color: $color-black;
+  }
+
+  p {
+    margin-top: 2px;
+    font-size: clamp(10px, 1.2vw, 12px);
+    color: $color-gray-400; 
+  }
+
+  .btn-icon {
+    font-size: clamp(14px, 1.5vw, 16px);  
+    color: inherit; 
+  }
+}
+
+.card-section {
+  margin-top: clamp(16px, 2vw, 24px);
+
+  &.expense {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: clamp(12px, 2vw, 20px);
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.card-item {
+  position: relative;
+  margin-top: 8px;
+  padding: clamp(8px, 1.5vw, 12px);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 16px);
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba($color-gray-100, 0.6);
+  }
+
+  .card-icon {
+    width: clamp(28px, 4vw, 32px);
+    height: clamp(28px, 4vw, 32px);
+    padding: clamp(5px, 1vw, 7px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(16px, 2vw, 20px);
+    background-color: $color-gray-100;
+    color: $color-gray-800;
+    border-radius: 50%;
+
+    img {
+      width: clamp(18px, 3vw, 24px);
+      height: clamp(18px, 3vw, 24px);
+    }
+  }
+
+  .card-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: clamp(8px, 1.5vw, 12px);
+
+    .info-block {
+      p {
+        margin-bottom: 4px;
+        font-size: clamp(12px, 1.5vw, 14px);
+        font-weight: 500;
+        color: $color-gray-700;
+      }
+
+      .date {
+        font-size: clamp(10px, 1.2vw, 12px);
+        color: $color-gray-400;
+      }
+    }
+
+    .action-block {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 1vw, 8px);
+
+      .amount-box {
+        padding: clamp(4px, 1vw, 6px) clamp(8px, 1.5vw, 12px);
+        display: flex;
+        align-items: center;
+        gap: clamp(6px, 1vw, 8px);
+        border-radius: 6px;
+
+        h6 {
+          font-size: clamp(10px, 1.2vw, 12px);
+          font-weight: 600;
+        }
+        
+
+        &.income {
+          background-color: $color-green-50;
+          color: $color-green-500;
+        }
+
+        &.expense {
+          background-color: $color-red-50;
+          color: $color-red; 
+        }
+      }
+    }
+  }
+}

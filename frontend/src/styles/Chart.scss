@@ -1,0 +1,84 @@
+@use "./colors.scss" as *;
+
+// chart
+.chart-container {
+  margin-top: clamp(16px, 2vw, 24px);
+  border-radius: 8px;
+  overflow-x: auto;
+  background-color: $color-white;
+}
+
+// tooltip
+.custom-tooltip {
+  padding: 8px; 
+  background-color: $color-white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px; 
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  .tooltip-title {
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $color-purple;
+    white-space: nowrap;
+  }
+
+  .tooltip-content {
+    font-size: 14px;
+    color: $color-gray-700; 
+
+    .amount {
+      font-weight: 500;
+      color: $color-gray-700; 
+    }
+  }
+}
+
+// legend
+.custom-legend {
+  margin-top: clamp(12px, 1.5vw, 16px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .dot {
+      width: clamp(10px, 1vw, 12px);
+      height: clamp(10px, 1vw, 12px);
+      border-radius: 50%;
+    }
+
+    .label {
+      font-size: clamp(12px, 1vw, 14px);
+      font-weight: 500;
+      color: $color-gray-700;
+    }
+  }
+}
+
+.pie-chart-title {
+  font-size: 16px;
+  fill: #666;
+  text-anchor: middle;
+}
+
+.pie-chart-value {
+  font-size: clamp(18px, 1.5vw, 20px);
+  font-weight: 600;
+  fill: #333;
+  text-anchor: middle;
+}
+
+.recharts-pie-sector:focus {
+  outline: none;
+}
+
+.recharts-wrapper *:focus {
+  outline: none;
+}
